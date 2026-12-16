@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L1 Weer &amp; Nieuws | Home Assistant</title>
+    <meta name="description" content="L1 Weer &amp; Nieuws: weather, a 5-day forecast and the latest news for Limburg from L1 Nieuws in Home Assistant, with its own dashboard card.">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#0B1120">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="L1 Weer &amp; Nieuws for Home Assistant">
+    <meta property="og:description" content="Weather, a 5-day forecast and the latest news for Limburg from L1 Nieuws, with one dashboard card for both.">
+    <meta property="og:url" content="https://dontranquil.github.io/L1-Weer-en-Nieuws/">
+    <meta property="og:image" content="https://dontranquil.github.io/L1-Weer-en-Nieuws/images/l1-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dontranquil.github.io/L1-Weer-en-Nieuws/images/l1-card.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#0B1120] text-slate-200 font-sans selection:bg-blue-500/30 overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0B1120]/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="https://dontranquil.github.io/" class="flex items-center gap-2 text-white font-bold text-xl tracking-wide">
+                <img src="icon.png" alt="" class="w-7 h-7 rounded-lg">
+                L1 Weer &amp; Nieuws <span class="text-blue-400 font-light">for HA</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#card" class="hover:text-white transition-colors">Card</a>
+                <a href="#entities" class="hover:text-white transition-colors">Entities</a>
+                <a href="#installation" class="hover:text-white transition-colors">Install</a>
+                <a href="https://discord.gg/qaHPTTKHae" target="_blank" rel="noopener" class="hover:text-white transition-colors">Discord</a>
+                <a href="https://github.com/DonTranQuiL/L1-Weer-en-Nieuws" target="_blank" rel="noopener" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-full transition-all">
+                    <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-24 overflow-hidden">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <img src="icon.png" alt="L1 Weer &amp; Nieuws" class="w-28 h-28 mx-auto mb-8 rounded-3xl drop-shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 border border-blue-500/30 text-blue-300 text-sm font-medium mb-6">
+                Limburg weather and news for Home Assistant
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6">L1 Limburg,<br>on your dashboard.</h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">Current weather, a 5-day forecast and the latest news from L1 Nieuws, set up from the UI and shown in one card with a Weer | Nieuws switch.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=DonTranQuiL&amp;repository=L1-Weer-en-Nieuws&amp;category=integration" class="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Install</a>
+                <a href="#card" class="px-6 py-3 rounded-full border border-cyan-500/50 text-cyan-200 hover:border-cyan-300">See the card</a>
+                <a href="https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/releases" class="px-6 py-3 rounded-full border border-slate-600 text-slate-200 hover:border-slate-400">Releases</a>
+            </div>
+            <div class="mt-12 flex flex-wrap justify-center gap-3 text-sm">
+                <span class="px-4 py-1.5 rounded-full border border-blue-400/60 bg-blue-400/10 text-blue-300 font-semibold">5-day forecast</span>
+                <span class="px-4 py-1.5 rounded-full border border-blue-400/60 bg-blue-400/10 text-blue-300 font-semibold">Top 5 news</span>
+                <span class="px-4 py-1.5 rounded-full border border-cyan-400/60 bg-cyan-400/10 text-cyan-300 font-semibold">Bundled card</span>
+                <span class="px-4 py-1.5 rounded-full border border-cyan-400/60 bg-cyan-400/10 text-cyan-300 font-semibold">UI setup</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What you get</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">One device, <span class="font-mono text-slate-300">L1 Weer (Limburg)</span>, with the weather and news sensors grouped under it.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="cloud-sun" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Weather and forecast</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Current temperature, sun hours, precipitation and wind, plus a clean 5-day forecast and the full L1 forecast text.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="newspaper" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Latest news</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">The top 5 L1 news articles with title, link and image. You can switch news fetching on or off at any time.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="database" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Smart cache</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Data is saved locally, so Home Assistant starts with the last known data. Updates use a randomized interval to go easy on the L1 website.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="layout-dashboard" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Bundled card</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">The <span class="font-mono text-slate-300">custom:l1-card</span> dashboard card ships with the integration and loads automatically. No separate download or resource.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="activity" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Diagnostics</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Sensors for the last update and the status, plus actions to refresh now, clear the cache or clear the debug file.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-700/60 bg-slate-800/30 p-6">
+                    <i data-lucide="settings" class="text-blue-400 w-7 h-7 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">UI setup</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Add it from Settings &gt; Devices &amp; Services. No YAML needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="card" class="py-20 bg-slate-900/40 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">One card, two views</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">The Weer view shows the weather and forecast. The Nieuws view shows the lead story and the other headlines. Switch with the header buttons.</p>
+            </div>
+            <img src="images/l1-card.png" alt="L1 Weer &amp; Nieuws card: Weer and Nieuws views" class="mx-auto rounded-2xl border border-slate-700 shadow-2xl max-w-full" loading="lazy">
+            <pre class="mt-10 mx-auto max-w-xl rounded-2xl border border-slate-700 bg-[#0d1326] p-6 text-sm text-slate-300 overflow-x-auto"><code>type: custom:l1-card</code></pre>
+        </div>
+    </section>
+
+    <section id="entities" class="py-20">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Entities you get</h2>
+                <p class="text-slate-400 mb-6">All under the device <span class="font-mono text-slate-300">L1 Weer (Limburg)</span>.</p>
+                <div class="rounded-2xl border border-slate-700 bg-[#0d1326] p-6">
+                    <dl class="space-y-3 text-sm">
+                        <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="text-slate-400 font-mono text-xs sm:text-sm">sensor.l1_huidige_temperatuur</dt><dd class="text-white text-right">current temperature, forecast attributes</dd></div>
+                        <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="text-slate-400 font-mono text-xs sm:text-sm">sensor.l1_laatste_nieuws</dt><dd class="text-white text-right">number of articles, top 5 as attributes</dd></div>
+                        <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="text-slate-400 font-mono text-xs sm:text-sm">sensor.l1_weer_laatste_update</dt><dd class="text-white text-right">diagnostic: last successful update</dd></div>
+                        <div class="flex justify-between gap-4"><dt class="text-slate-400 font-mono text-xs sm:text-sm">sensor.l1_weer_status</dt><dd class="text-white text-right">diagnostic: OK or Fout</dd></div>
+                    </dl>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Actions</h2>
+                <div class="rounded-2xl border border-slate-700 bg-[#0d1326] p-6">
+                    <dl class="space-y-3 text-sm">
+                        <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="text-slate-400 font-mono text-xs sm:text-sm">l1_weer.manual_refresh</dt><dd class="text-white text-right">refresh now</dd></div>
+                        <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="text-slate-400 font-mono text-xs sm:text-sm">l1_weer.clear_cache</dt><dd class="text-white text-right">clear the saved cache</dd></div>
+                        <div class="flex justify-between gap-4"><dt class="text-slate-400 font-mono text-xs sm:text-sm">l1_weer.clear_debug_file</dt><dd class="text-white text-right">delete the debug file</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="installation" class="py-20 bg-slate-900/40 border-y border-slate-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 text-center">Installation</h2>
+            <ol class="space-y-4 text-slate-300 list-decimal list-inside">
+                <li>Search for <span class="font-semibold text-white">L1 Weer &amp; Nieuws</span> in HACS and download it, then restart Home Assistant.</li>
+                <li>Not listed yet? Add <span class="font-mono text-slate-200">https://github.com/DonTranQuiL/L1-Weer-en-Nieuws</span> as a custom repository (category Integration).</li>
+                <li>Go to Settings &gt; Devices &amp; Services &gt; Add integration and choose <span class="font-semibold text-white">L1 Weer &amp; Nieuws</span>.</li>
+            </ol>
+            <p class="mt-8 text-center"><a href="https://github.com/DonTranQuiL/L1-Weer-en-Nieuws#installation" class="text-blue-300 hover:text-blue-200 underline">Full installation steps in the README</a></p>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-sm text-slate-500">
+        <p>L1 Weer &amp; Nieuws is a community integration and is not affiliated with L1. MIT licensed.</p>
+        <p class="mt-4 flex flex-wrap justify-center items-center gap-3">
+            <a href="https://liberapay.com/Malosaaa/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a>
+            <a href="https://liberapay.com/Malosaaa/donate"><img alt="Liberapay goal" src="https://img.shields.io/liberapay/goal/Malosaaa.svg?logo=liberapay"></a>
+            <a href="https://liberapay.com/Malosaaa/donate"><img alt="Liberapay patrons" src="https://img.shields.io/liberapay/patrons/Malosaaa.svg?logo=liberapay"></a>
+        </p>
+        <p class="mt-4"><a href="https://github.com/DonTranQuiL" class="hover:text-slate-300">DonTranQuiL on GitHub</a></p>
+    </footer>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

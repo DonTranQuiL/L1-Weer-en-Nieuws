@@ -2,7 +2,7 @@
 // Weather view: current temperature, L1 icon, today's figures and a 5-day row.
 // News view: a hero story and compact rows. Plain custom element, no build
 // step. Keep this file ASCII-only (use \u escapes).
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 const DOMAIN = "l1_weer";
 const DEG = "\u00b0";
 const DASH = "\u2013";

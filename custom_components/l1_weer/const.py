@@ -3,7 +3,7 @@ URL = "https://www.l1nieuws.nl/weer"
 CACHE_FILE = "l1_weer_cache.json"
 
 # Dashboard card (served from custom_components/l1_weer/frontend)
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 CARD_FILENAME = "l1-card.js"
 CARD_URL = f"/{DOMAIN}/{CARD_FILENAME}"
 

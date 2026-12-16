@@ -211,6 +211,12 @@ class L1WeerParser:
         img_url = ""
         if img_tag is not None:
             img_url = img_tag.get("data-src") or img_tag.get("src") or ""
+        if img_url.startswith("//"):
+            img_url = f"https:{img_url}"
+        elif img_url.startswith("/"):
+            img_url = f"{BASE_URL}{img_url}"
+        if img_url and not img_url.lower().startswith(("http://", "https://")):
+            img_url = ""
         return title, upscale_image(img_url)
 
     def extract_news(self, html):
@@ -234,6 +240,8 @@ class L1WeerParser:
             for a_tag in links:
                 href = a_tag["href"]
                 link = f"{BASE_URL}{href}" if href.startswith("/") else href
+                if not link.lower().startswith(("http://", "https://")):
+                    continue
                 if any(n["link"] == link for n in news_list):
                     continue
                 title, img_url = self._article_from_link(a_tag)
