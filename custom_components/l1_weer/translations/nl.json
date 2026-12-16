@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "L1 Weer & Nieuws",
+        "description": "Het weer en het laatste nieuws voor Limburg van L1 Nieuws.",
+        "data": {
+          "enable_news": "Het laatste L1-nieuws ophalen",
+          "debug_mode": "Debugmodus (ruwe HTML naar scrape_output.txt schrijven)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "L1 Weer & Nieuws is al ingesteld. Er is maar één instantie toegestaan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties voor L1 Weer & Nieuws",
+        "data": {
+          "enable_news": "Het laatste L1-nieuws ophalen",
+          "debug_mode": "Debugmodus (ruwe HTML naar scrape_output.txt schrijven)"
+        }
+      }
+    }
+  }
+}

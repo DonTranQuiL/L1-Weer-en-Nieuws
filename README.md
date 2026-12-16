@@ -26,31 +26,39 @@ This custom component for Home Assistant allows you to monitor up-to-date weathe
 
 ## Installation
 
-### Method 1: Marketplace (Home Assistant 2026.11 and newer, recommended)
+### Method 1: HACS (recommended)
+
+The easiest way is to **search for it in HACS**: open HACS, search for **L1 Weer & Nieuws**, open it and select **Download**. Then restart Home Assistant.
+
+### Method 2: Marketplace (Home Assistant 2026.11 and newer)
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DonTranQuiL&repository=L1-Weer-en-Nieuws&category=integration)
 
 1. In Home Assistant, go to **Settings > Marketplace** and search for **L1 Weer & Nieuws** (or use the button above).
 2. Open it and select **Install**. The setup starts right away, no restart needed.
 
-> **Not in the Marketplace catalog yet?** L1 Weer & Nieuws is not in the HACS default list yet, so it does not show up in the Marketplace search. Until it is, select **Add from link** in the upper-right corner of the Marketplace, enter `https://github.com/DonTranQuiL/L1-Weer-en-Nieuws`, select **Add**, then open L1 Weer & Nieuws and select **Install**.
+### Fallback: add it as a custom repository
 
-### Method 2: HACS (Home Assistant Community Store) - Home Assistant before 2026.11
+If L1 Weer & Nieuws does not show up in the search yet, add it as a custom repository:
 
-1.  Ensure you have [HACS](https://hacs.xyz/) installed.
-2.  Go to HACS -> Integrations -> Click the 3-dots menu in the top right -> **Custom Repositories**.
-3.  In the "Repository" field, paste this URL: `https://github.com/DonTranQuiL/L1-Weer-en-Nieuws`
-4.  For "Category", select **Integration**.
-5.  Click **Add**.
-6.  The "L1 Weer & Nieuws" integration will now appear in your HACS integrations list. Click **Install** or **Download**.
-7.  Restart Home Assistant.
+**In HACS (Home Assistant before 2026.11):**
 
-### Method 3: Manual Installation
+1. Make sure you have [HACS](https://hacs.xyz/) installed.
+2. Go to HACS > Integrations, click the three-dots menu in the top right and select **Custom repositories**.
+3. In the "Repository" field, paste this URL: `https://github.com/DonTranQuiL/L1-Weer-en-Nieuws`
+4. For "Category", select **Integration** and click **Add**.
+5. The "L1 Weer & Nieuws" integration now appears in your HACS integrations list. Click **Install** or **Download**.
+6. Restart Home Assistant.
 
-1.  Using a file access tool (like Samba or File Editor), navigate to the `custom_components` directory in your Home Assistant `config` folder.
-2.  Create a new folder named `l1_weer`.
-3.  Copy all the files from this repository into the new `l1_weer` folder.
-4.  Restart Home Assistant.
+**In the Marketplace (Home Assistant 2026.11 and newer):**
+
+Select **Add from link** in the upper-right corner of the Marketplace, enter `https://github.com/DonTranQuiL/L1-Weer-en-Nieuws`, select **Add**, then open L1 Weer & Nieuws and select **Install**.
+
+### Method 3: Manual installation
+
+1. Using a file access tool (like Samba or File Editor), navigate to the `custom_components` directory in your Home Assistant `config` folder.
+2. Copy the `custom_components/l1_weer` folder from this repository (or unzip `l1_weer.zip` from the [latest release](https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/releases/latest)) into it, so you end up with `config/custom_components/l1_weer/manifest.json`.
+3. Restart Home Assistant.
 
 ## Configuration & Options
 
