@@ -34,6 +34,6 @@ jobs:
           zip -r l1_weer.zip ./
 
       - name: Upload release asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: custom_components/l1_weer/l1_weer.zip
