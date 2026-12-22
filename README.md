@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/release/DonTranQuiL/l1-weer-en-nieuws?color=blue)](https://github.com/DonTranQuiL/l1-weer-en-nieuws/releases)
 [![Maintained](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/DonTranQuiL/l1-weer-en-nieuws/commits/main)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.7+-blue.svg)](https://www.home-assistant.io/)
+[![CodeQL](https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/actions/workflows/codeql.yml/badge.svg)](https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/actions/workflows/codeql.yml)
 [![Discord](https://img.shields.io/badge/Discord-join%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qaHPTTKHae)
 [![Liberapay patrons](https://img.shields.io/liberapay/patrons/Malosaaa.svg?logo=liberapay)](https://liberapay.com/Malosaaa/donate)
 [![Liberapay goal](https://img.shields.io/liberapay/goal/Malosaaa.svg?logo=liberapay)](https://liberapay.com/Malosaaa/donate)
@@ -152,6 +153,12 @@ If you renamed the sensors, the card finds them by itself; you can also choose t
 *Left: the Weer view. Right: the Nieuws view (same card, switched with the header buttons).*
 
 ***
+
+## Security & Privacy
+
+- **Automated security scanning:** Continuously scanned on every commit, pull request, and weekly schedule with [GitHub CodeQL](https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/actions/workflows/codeql.yml) and **Dependabot** vulnerability alerts.
+- **No telemetry or tracking:** This integration does not collect analytics or phone home — it only communicates with its configured data source and your local Home Assistant instance.
+- **Responsible disclosure:** Private vulnerability reporting is enabled. See [SECURITY.md](https://github.com/DonTranQuiL/L1-Weer-en-Nieuws/security/policy) to report a security issue privately.
 
 ## Support
 
