@@ -23,3 +23,13 @@ def nieuws_html() -> str:
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Let Home Assistant load custom_components/l1_weer in tests."""
     return
+
+
+@pytest.fixture(autouse=True, scope="session")
+def mock_bluetooth_adapters():
+    """Skip Bluetooth adapter mocking (this integration does not use Bluetooth).
+
+    habluetooth 10 removed util.recover_adapter, which the
+    pytest-homeassistant-custom-component fixture still patches.
+    """
+    return
