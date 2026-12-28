@@ -41,8 +41,15 @@ async def test_setup_registers_card(
     weather_id = ent_reg.async_get_entity_id("sensor", DOMAIN, "l1_weer_current_temp")
     news_id = ent_reg.async_get_entity_id("sensor", DOMAIN, "l1_laatste_nieuws")
     state = hass.states.get(weather_id)
+    assert weather_id in (
+        "sensor.l1_huidige_temperatuur",
+        "sensor.l1_weer_limburg_l1_huidige_temperatuur",
+    )
     assert state is not None
     assert state.state == "7"
+    assert state.attributes["dag_1_windkracht"] == "1/2"
+    assert state.attributes["dag_1_windkracht_min"] == 1
+    assert state.attributes["dag_1_windkracht_max"] == 2
     assert state.attributes["dag_1_temperatuur"] == 7
     assert state.attributes["dag_2_temperatuur"] == 10
     news = hass.states.get(news_id)
