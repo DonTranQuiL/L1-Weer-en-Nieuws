@@ -186,8 +186,19 @@ class L1UpdateDiagnostic(L1BaseSensor):
 
     @property
     def native_value(self):
-        if self.coordinator.data:
-            return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Show the time of the last successful scrape stored with the data.
+        # When a scrape fails the coordinator returns the cached data, so this
+        # stays at the last successful scrape instead of advancing to "now".
+        data = self.coordinator.data
+        if data:
+            stored = data.get("laatste_scrape_tijd")
+            if stored:
+                try:
+                    return datetime.fromisoformat(str(stored)).strftime(
+                        "%Y-%m-%d %H:%M:%S"
+                    )
+                except ValueError:
+                    return str(stored)
         return "Uit Cache (Wacht op timer)"
 
 

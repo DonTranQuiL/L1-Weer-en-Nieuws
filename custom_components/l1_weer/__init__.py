@@ -28,6 +28,12 @@ PLATFORMS: list[Platform] = [Platform.SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
+def _clear_debug_file(debug_path: str) -> None:
+    """Delete the debug output file if it exists (blocking file I/O)."""
+    if os.path.exists(debug_path):
+        os.remove(debug_path)
+
+
 def _file_digest(path: Path) -> str:
     """Short hash of a file's content (cache busting)."""
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
@@ -97,8 +103,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async def handle_clear_debug_file(call: ServiceCall):
         _LOGGER.info("Clearing L1 Weer debug output file")
         debug_path = os.path.join(os.path.dirname(__file__), DEBUG_FILE_NAME)
-        if os.path.exists(debug_path):
-            os.remove(debug_path)
+        await hass.async_add_executor_job(_clear_debug_file, debug_path)
 
     hass.services.async_register(DOMAIN, "manual_refresh", handle_manual_refresh)
     hass.services.async_register(DOMAIN, "clear_cache", handle_clear_cache)

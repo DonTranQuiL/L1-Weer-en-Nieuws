@@ -19,6 +19,17 @@ USER_AGENTS = [
 ]
 
 
+def _parse_weather(html_weer: str) -> tuple[L1WeerParser, dict]:
+    """Parse the weather page with BeautifulSoup (runs in the executor)."""
+    parser = L1WeerParser(html_weer)
+    return parser, parser.extract_data()
+
+
+def _parse_news(parser: L1WeerParser, html_nieuws: str) -> list:
+    """Parse the news page with BeautifulSoup (runs in the executor)."""
+    return parser.extract_news(html_nieuws)
+
+
 class L1WeerCoordinator(DataUpdateCoordinator):
     def __init__(
         self, hass, cache=None, initial_data=None, enable_news=True, debug_mode=False
@@ -37,7 +48,8 @@ class L1WeerCoordinator(DataUpdateCoordinator):
         self.debug_mode = debug_mode
 
     def _save_snapshot(self, html, reason):
-        # Only write HTML snapshots into /config when debug mode is on
+        # Only write HTML snapshots into /config when debug mode is on.
+        # Runs in the executor (blocking file I/O).
         if not self.debug_mode:
             return
         path = self.hass.config.path(f"l1_weer_debug_{reason}.html")
@@ -48,6 +60,7 @@ class L1WeerCoordinator(DataUpdateCoordinator):
             pass
 
     def _save_debug_output(self, text_content):
+        # Runs in the executor (blocking file I/O).
         if not self.debug_mode:
             return
         path = os.path.join(os.path.dirname(__file__), DEBUG_FILE_NAME)
@@ -91,8 +104,10 @@ class L1WeerCoordinator(DataUpdateCoordinator):
                     html_weer = await response.text()
                     debug_text = f"--- WEATHER HTML ---\n{html_weer}\n\n"
 
-                    parser = L1WeerParser(html_weer)
-                    new_data = parser.extract_data()
+                    # BeautifulSoup parsing is CPU-bound: keep it off the event loop
+                    parser, new_data = await self.hass.async_add_executor_job(
+                        _parse_weather, html_weer
+                    )
 
                     # 2. Fetch the News (Only if enabled!) using the live URL
                     if self.enable_news:
@@ -103,8 +118,10 @@ class L1WeerCoordinator(DataUpdateCoordinator):
                                 if news_resp.status == 200:
                                     html_nieuws = await news_resp.text()
                                     debug_text += f"--- NEWS HTML ---\n{html_nieuws}\n"
-                                    new_data["nieuws"] = parser.extract_news(
-                                        html_nieuws
+                                    new_data[
+                                        "nieuws"
+                                    ] = await self.hass.async_add_executor_job(
+                                        _parse_news, parser, html_nieuws
                                     )
                                 else:
                                     new_data["nieuws"] = []
@@ -114,13 +131,19 @@ class L1WeerCoordinator(DataUpdateCoordinator):
                     else:
                         new_data["nieuws"] = []
 
-                    self._save_debug_output(debug_text)
+                    if self.debug_mode:
+                        await self.hass.async_add_executor_job(
+                            self._save_debug_output, debug_text
+                        )
 
                     # FIX 3: Add a fresh timestamp so HA sees the payload as unique and updates the sensor
                     new_data["laatste_scrape_tijd"] = datetime.now().isoformat()
 
                     if not new_data.get("forecast"):
-                        self._save_snapshot(html_weer, "missing_forecast")
+                        if self.debug_mode:
+                            await self.hass.async_add_executor_job(
+                                self._save_snapshot, html_weer, "missing_forecast"
+                            )
 
                     if not new_data.get("current") and self._last_data:
                         return self._last_data
