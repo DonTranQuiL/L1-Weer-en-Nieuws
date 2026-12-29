@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 
 from homeassistant.components.sensor import (
@@ -17,6 +18,24 @@ def _to_int(value):
         return round(float(str(value).replace(",", ".")))
     except (TypeError, ValueError):
         return None
+
+
+_WINDKRACHT_RE = re.compile(
+    r"([0-9]+)(?:\s*[/\-\u2013\u2014]\s*([0-9]+))?"
+    r"(?:\s+[A-Z]{1,3})?"
+)
+
+
+def _windkracht_range(value) -> tuple[int | None, int | None]:
+    """'2/3', '4', '5-6' -> (lowest, highest); missing or invalid -> (None, None)."""
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        return None, None
+    match = _WINDKRACHT_RE.fullmatch(str(value).strip())
+    if not match:
+        return None, None
+    low = int(match.group(1))
+    high = int(match.group(2)) if match.group(2) is not None else low
+    return min(low, high), max(low, high)
 
 
 def _zon_hours(value):
@@ -151,6 +170,9 @@ class L1WeatherSensor(L1BaseSensor):
                 wind_delen = f["wind"].split()
                 if wind_delen:
                     attrs[f"dag_{day_num}_windkracht"] = wind_delen[0]
+                wind_min, wind_max = _windkracht_range(f["wind"])
+                attrs[f"dag_{day_num}_windkracht_min"] = wind_min
+                attrs[f"dag_{day_num}_windkracht_max"] = wind_max
 
             # C) Structured entry for the dashboard card
             wind = f.get("wind", "")

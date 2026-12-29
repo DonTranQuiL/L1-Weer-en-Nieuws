@@ -1,6 +1,6 @@
 # L1 Weer & Nieuws Integration for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Version](https://img.shields.io/github/v/release/DonTranQuiL/l1-weer-en-nieuws?color=blue)](https://github.com/DonTranQuiL/l1-weer-en-nieuws/releases)
 [![Maintained](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/DonTranQuiL/l1-weer-en-nieuws/commits/main)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.7+-blue.svg)](https://www.home-assistant.io/)
@@ -81,10 +81,12 @@ The integration creates the following sensors. All predictive data and news arti
 
 | Sensor Name | Entity ID | Description |
 | :--- | :--- | :--- |
-| **Current Temperature** | `sensor.l1_huidige_temperatuur` | Main weather sensor. State is the current temperature in °C. Attributes contain today's conditions (`Zon`, `Neerslag`, `Wind`, `condition`, `temp_min`, `temp_max`, `condition_icon`, `description`) and the 5-day forecast (`dag_1_temperatuur`, `dag_1_min`, `dag_1_zonuren`, `dag_1_neerslag`, `dag_1_windkracht`, ... and a structured `forecast` list). `dag_1` is today. |
+| **Current Temperature** | `sensor.l1_huidige_temperatuur` | Main weather sensor. State is the current temperature in °C. Attributes contain today's conditions (`Zon`, `Neerslag`, `Wind`, `condition`, `temp_min`, `temp_max`, `condition_icon`, `description`) and the 5-day forecast (`dag_1_temperatuur`, `dag_1_min`, `dag_1_zonuren`, `dag_1_neerslag`, `dag_1_windkracht`, `dag_1_windkracht_min`, `dag_1_windkracht_max`, ... and a structured `forecast` list). `dag_1` is today. |
 | **Latest News** | `sensor.l1_laatste_nieuws` | State is the number of articles found. Attributes contain the top 5 articles (`artikel_1_titel`, `artikel_1_link`, `artikel_1_afbeelding`, etc.) and the same articles as a `nieuws` list. |
 | **Last Update** | `sensor.l1_weer_laatste_update` | (Diagnostic) Timestamp of the last successful web scrape or "Uit Cache". |
 | **Status** | `sensor.l1_weer_status` | (Diagnostic) Shows "OK" or "Fout" and includes cache usage details in attributes. |
+
+> **Note:** The table shows the entity IDs used by older Home Assistant versions and existing installations. On newer Home Assistant versions, a new installation prefixes the device name, for example `sensor.l1_weer_limburg_l1_huidige_temperatuur`, `sensor.l1_weer_limburg_l1_laatste_nieuws`, `sensor.l1_weer_limburg_l1_weer_laatste_update` and `sensor.l1_weer_limburg_l1_weer_status`. Check the actual entity IDs under **Settings > Devices & services > L1 Weer & Nieuws**.
 
 ## Service Calls (Actions)
 
@@ -101,22 +103,26 @@ This integration provides three highly useful services that you can use in your 
 The sensors contain dozens of hidden attributes under the hood, making the automation possibilities endless. 
 
 ### Example: High Wind Warning Notification
+The `dag_N_windkracht` attribute keeps the wind force as published by L1, often a range such as `2/3`. `dag_N_windkracht_min` and `dag_N_windkracht_max` contain the lowest and highest values as numbers (or `None` when no wind force is available). Use `dag_N_windkracht_max` in numeric automations.
+
 Here is an example of how you can trigger a push notification to your phone if high winds (wind force 5 or above) are predicted for today (`dag_1`):
 
 ```yaml
 alias: "L1 Weather: High Wind Warning"
 trigger:
   - platform: numeric_state
-    entity_id: sensor.l1_huidige_temperatuur
-    attribute: dag_1_windkracht
+    entity_id: sensor.l1_weer_limburg_l1_huidige_temperatuur
+    attribute: dag_1_windkracht_max
     above: 4
 action:
   - service: notify.notify
     data:
       title: "🌬️ Wind Warning"
-      message: "Attention! Wind force {{ state_attr('sensor.l1_huidige_temperatuur', 'dag_1_windkracht') }} is predicted today in Limburg. Secure loose items in your garden!"
+      message: "Attention! Wind force {{ state_attr('sensor.l1_weer_limburg_l1_huidige_temperatuur', 'dag_1_windkracht') }} is predicted today in Limburg. Secure loose items in your garden!"
 mode: single
 ```
+
+This example uses the entity ID from a new installation on current Home Assistant. If your entity ID differs (for example `sensor.l1_huidige_temperatuur` on an older or existing installation), replace it in both places.
 
 ## Dashboard Card
 
